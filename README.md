@@ -40,7 +40,7 @@ listing exists:
 - [ ] Four merch "Shop the design" buttons → real Merch on Demand URLs
 - [ ] "Send me the free kit" button → real email signup form URL
       (MailerLite / ConvertKit / a free Gumroad product all work)
-- [ ] Contact email `hello@example.com` → a real inbox
+- [x] Contact email `add03141@gmail.com`
 - [ ] Confirm sister-site URLs still resolve after any repo renames
 
 ## Design notes

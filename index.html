@@ -82,6 +82,10 @@ section{padding:72px 0}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
 .card .tag{display:inline-block;background:#f1e4cf;color:var(--coffee-dark);padding:3px 12px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.06em;margin-bottom:14px}
 .card h3{font-size:1.35rem;margin-bottom:10px}
+.article-card h3 a{color:var(--coffee-dark);text-decoration:none}
+.article-card h3 a:hover{color:var(--coffee);text-decoration:underline}
+.read-more{font-weight:700;text-decoration:none}
+.read-more:hover{text-decoration:underline}
 .card p{color:var(--muted);margin-bottom:18px}
 .price{font-weight:700;color:var(--coffee-dark);margin-bottom:16px}
 .soon{font-size:.85rem;color:var(--sage);font-style:italic}
@@ -135,6 +139,7 @@ figcaption{color:var(--muted);font-size:.92rem;text-align:center;margin-top:10px
     <a class="logo" href="#">Cozy Corner <span>Press</span></a>
     <nav>
       <a href="#books">Books</a>
+      <a href="#articles">Articles</a>
       <a href="#merch">Cozy Gifts</a>
       <a href="#free">Free Starter Kit</a>
       <a href="#sisters">Sister Sites</a>
@@ -206,6 +211,53 @@ figcaption{color:var(--muted);font-size:.92rem;text-align:center;margin-top:10px
         <a class="btn ghost" href="#free">Join the waitlist</a>
       </article>
     </div>
+  </div>
+</section>
+
+<section id="articles">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Articles for slower, kinder mornings</h2>
+      <p>Gentle routines for busy women who love coffee, cats, and quiet pages — from the Cozy Corner Journal.</p>
+    </div>
+    <div class="cards">
+      <article class="card article-card">
+        <img class="photo card-photo" src="assets/journaling.webp" width="1408" height="1760" loading="lazy" decoding="async" alt="Sunrise journaling beside an open notebook and a cup of coffee">
+        <span class="tag">Gentle habits · Busy women · No 5 AM club</span>
+        <h3><a href="articles/morning-routine-for-women-who-hate-waking-up-early.html">Morning Routine for Women Who Hate Waking Up Early: A Gentle 20-Minute Plan That Actually Sticks</a></h3>
+        <p>A realistic morning routine for women who hate waking up early: no 5 AM club, no cold showers — just a gentle 20-minute plan with coffee, light, and five quiet minutes.</p>
+        <a class="read-more" href="articles/morning-routine-for-women-who-hate-waking-up-early.html">Read the article →</a>
+      </article>
+      <article class="card article-card">
+        <img class="photo card-photo" src="assets/hero-morning.webp" width="1600" height="900" loading="lazy" decoding="async" alt="A warm, cozy morning scene with coffee, soft window light, and a cat nearby">
+        <span class="tag">Cat life · Cozy mornings · Cat moms</span>
+        <h3><a href="articles/morning-routine-with-a-cat.html">Morning Routine With a Cat: How Cat Moms Start the Day Calm (Even With a 5 AM Wake-Up Paw)</a></h3>
+        <p>Build a calm morning routine with a cat: stop the 5 AM wake-up paw, sequence feeding, play, coffee, and quiet time so both you and your cat start the day happy.</p>
+        <a class="read-more" href="articles/morning-routine-with-a-cat.html">Read the article →</a>
+      </article>
+      <article class="card article-card">
+        <img class="photo card-photo" src="assets/reading-nook.webp" width="1408" height="1760" loading="lazy" decoding="async" alt="A cozy reading nook with a stack of books, a warm drink, and soft blankets">
+        <span class="tag">Reading habits · Book lovers · Busy life</span>
+        <h3><a href="articles/how-to-read-more-books-when-youre-busy.html">How to Read More Books When You&#x27;re Busy: 9 Tiny Reading Habits for Tired Women</a></h3>
+        <p>Learn how to read more books when you&#x27;re busy with nine tiny habits: five-minute reading, audiobooks, cozy corners, and quitting books without guilt.</p>
+        <a class="read-more" href="articles/how-to-read-more-books-when-youre-busy.html">Read the article →</a>
+      </article>
+      <article class="card article-card">
+        <img class="photo card-photo" src="assets/mockup-mug.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Cream mug printed with the But First, Coffee and Quiet design">
+        <span class="tag">Coffee ritual · Slow mornings · Quiet first</span>
+        <h3><a href="articles/slow-morning-coffee-ritual.html">Slow Morning Coffee Ritual: A 10-Minute Coffee Routine for Women Who Need Quiet Before Chaos</a></h3>
+        <p>Create a slow morning coffee ritual in ten minutes: choose your mug, brew without your phone, savor the first sips, and start the day calm instead of rushed.</p>
+        <a class="read-more" href="articles/slow-morning-coffee-ritual.html">Read the article →</a>
+      </article>
+      <article class="card article-card">
+        <img class="photo card-photo" src="assets/merch-flatlay.webp" width="1408" height="1760" loading="lazy" decoding="async" alt="Flat lay of a cream t-shirt, tote bag, and mug with a sleeping cat and coffee illustration">
+        <span class="tag">Night shift · Sleep · Wind-down rituals</span>
+        <h3><a href="articles/night-shift-sleep-schedule-routine.html">Night Shift Sleep Schedule Routine: A Cozy Wind-Down and Wake-Up Plan for Night-Shift Workers</a></h3>
+        <p>A practical night shift sleep schedule routine for nurses and night workers: anchor sleep, blackout curtains, coffee timing, and a gentle wake-up ritual.</p>
+        <a class="read-more" href="articles/night-shift-sleep-schedule-routine.html">Read the article →</a>
+      </article>
+    </div>
+    <p style="text-align:center;margin-top:30px"><a class="btn ghost" href="articles/">Browse all articles</a></p>
   </div>
 </section>
 
@@ -333,8 +385,7 @@ figcaption{color:var(--muted);font-size:.92rem;text-align:center;margin-top:10px
     <p>Books and print-on-demand gifts are sold and fulfilled by Amazon and its print partners, so returns and refunds follow Amazon's policies for the marketplace where you purchased. If something arrives damaged or misprinted, please contact Amazon support first for the fastest resolution — and feel free to tell us too, so we can fix the design or listing. Digital freebies from this site are free; if a paid digital product is ever sold directly here, its product page will state the refund terms before purchase.</p>
 
     <h2>Contact</h2>
-    <!-- TODO: replace with a real contact email before launch -->
-    <p>Questions, kind words, or cat photos: <a href="mailto:hello@example.com">hello@example.com</a> (placeholder — update before launch).</p>
+    <p>Questions, kind words, or cat photos: <a href="mailto:add03141@gmail.com">add03141@gmail.com</a>.</p>
   </div>
 </section>
 
