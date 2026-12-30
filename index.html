@@ -41,9 +41,9 @@
 </script>
 <style>
 :root{
-  --cream:#faf3e7; --paper:#fffaf1; --ink:#3b2f2a; --muted:#7a6a61;
-  --coffee:#8a5a3b; --coffee-dark:#5d3b24; --sage:#7d8c6f; --blush:#d9a08a;
-  --gold:#c99b4a; --line:#ead9c4; --radius:18px;
+  --cream:#faf3e7; --paper:#fffaf1; --ink:#3b2f2a; --muted:#66544a;
+  --coffee:#8a5a3b; --coffee-dark:#5d3b24; --sage:#5f7052; --blush:#d9a08a;
+  --gold:#8f6a1d; --line:#ead9c4; --radius:18px;
   --shadow:0 10px 30px rgba(93,59,36,.12);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -131,12 +131,68 @@ figcaption{color:var(--muted);font-size:.92rem;text-align:center;margin-top:10px
 .freebie-grid p{margin:0 0 22px}
 .freebie-photo{aspect-ratio:4/3.2}
 @media(max-width:820px){.hero-grid{grid-template-columns:1fr}.book-cover{max-width:380px;margin:0 auto}.freebie{padding:36px 24px}.photo-strip,.merch-photos,.freebie-grid{grid-template-columns:1fr}.hero-photo{aspect-ratio:16/10}}
+
+/* Design polish: contrast, focus, article/book cards, mobile */
+::selection{background:#e9cf9f;color:var(--coffee-dark)}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:50;background:var(--coffee-dark);color:#fff;padding:10px 18px;border-radius:0 0 10px 10px;font-weight:700;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:0;color:#fff}
+section[id],.hero{scroll-margin-top:84px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coffee-dark);outline-offset:3px;border-radius:4px}
+.freebie a:focus-visible,footer a:focus-visible{outline-color:#f0c98f}
+.nav nav a{padding:8px 2px}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.hero-trust{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.96rem}
+.hero-trust strong{font-family:'Playfair Display',Georgia,serif;font-size:1.25rem;color:var(--coffee-dark);margin-right:4px}
+.hero-photo-card .series{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:700;opacity:.9}
+.card{display:flex;flex-direction:column}
+.card .btn{align-self:flex-start;margin-top:auto}
+.book-card .soon{margin-top:14px}
+.tag-soon{background:var(--coffee-dark);color:#fdf6ea}
+.tag-progress{background:#e3e8d8;color:#42503a}
+.soon{color:var(--sage)}
+.soon strong{color:var(--coffee-dark)}
+.article-card{padding:0 0 26px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.article-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(93,59,36,.18)}
+.article-card .card-photo{margin:0 0 20px;border-radius:0;box-shadow:none;transition:transform .25s ease}
+.article-card:hover .card-photo{transform:scale(1.03)}
+.article-card>*:not(img){margin-left:26px;margin-right:26px}
+.article-card .tag{align-self:flex-start}
+.article-card h3{font-size:1.28rem}
+.read-more{margin-top:auto;padding:10px 0 2px}
+.center-cta{text-align:center;margin-top:30px}
+.center-note{text-align:center;margin-top:26px}
+.merch-cta{margin-top:16px}
+.freebie-note{margin-top:14px;font-size:.92rem}
+.footer-gap{margin-top:8px}
+.footer-small{margin-top:8px;font-size:.92rem}
+footer a{padding:4px 2px}
+.sister:focus-visible{outline:3px solid var(--coffee-dark);outline-offset:3px}
+@media(max-width:820px){
+  section{padding:48px 0}
+  .hero{padding:48px 0 44px}
+  .nav{justify-content:center;text-align:center}
+  .nav nav{justify-content:center;gap:6px 16px}
+  .hero-cta .btn{flex:1 1 100%}
+  .card{padding:24px 22px}
+  .article-card{padding:0 0 24px}
+  .article-card>*:not(img){margin-left:22px;margin-right:22px}
+  .card .btn{align-self:stretch}
+  .bundle-cta .btn{flex:1 1 100%}
+  .hero-trust{gap:8px 18px}
+  .book-cover{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+  .article-card:hover,.article-card:hover .card-photo,.btn:hover,.sister:hover{transform:none}
+}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#">Cozy Corner <span>Press</span></a>
+    <a class="logo" href="index.html">Cozy Corner <span>Press</span></a>
     <nav>
       <a href="#books">Books</a>
       <a href="#articles">Articles</a>
@@ -146,6 +202,7 @@ figcaption{color:var(--muted);font-size:.92rem;text-align:center;margin-top:10px
     </nav>
   </div>
 </header>
+<main id="main">
 
 <div class="hero">
   <div class="wrap hero-grid">
@@ -158,6 +215,11 @@ figcaption{color:var(--muted);font-size:.92rem;text-align:center;margin-top:10px
         <a class="btn ghost" href="#free">Get the free starter kit</a>
       </div>
       <p class="hero-note">New here? Start with the free 7-Day Cozy Morning Starter Kit below.</p>
+      <ul class="hero-trust" aria-label="Cozy Corner Press at a glance">
+        <li><strong>5</strong> free articles to read now</li>
+        <li><strong>3</strong> cozy books in the works</li>
+        <li><strong>No</strong> 5 AM club, ever</li>
+      </ul>
     </div>
     <figure class="hero-photo-wrap">
       <img class="photo hero-photo" src="assets/hero-morning.webp" width="1600" height="900" alt="A warm, cozy morning scene with coffee, soft window light, and a cat nearby — the feeling behind The Cozy Morning Reset" fetchpriority="high" decoding="async">
@@ -187,28 +249,29 @@ figcaption{color:var(--muted);font-size:.92rem;text-align:center;margin-top:10px
       </figure>
     </div>
     <div class="cards">
-      <article class="card">
-        <span class="tag">Book One · Coming soon</span>
+      <article class="card book-card">
+        <span class="tag tag-soon">Book One · Coming soon</span>
         <h3>The Cozy Morning Reset</h3>
         <p>A gentle 30-day plan built in three cozy phases: anchor your wake-up, add one small pleasure, then protect your quiet. Includes a 15-minute routine for chaotic days and a cat-approved snooze strategy.</p>
-        <p class="price">Kindle $4.99 · Paperback $12.99</p>
-        <!-- TODO: replace # with the real Amazon KDP product URL after publishing -->
-        <a class="btn" href="#" rel="nofollow sponsored">View on Amazon</a>
-        <p class="soon">Link goes live at launch — placeholder for now.</p>
+        <p class="price">Planned: Kindle $4.99 · Paperback $12.99</p>
+        <a class="btn" href="mailto:add03141@gmail.com?subject=Waitlist%3A%20The%20Cozy%20Morning%20Reset">Join the launch waitlist</a>
+        <p class="soon"><strong>Not on sale yet.</strong> Email us to join the waitlist and we&rsquo;ll write when it launches — no payment needed today.</p>
       </article>
-      <article class="card">
-        <span class="tag">Book Two · In progress</span>
+      <article class="card book-card">
+        <span class="tag tag-progress">Book Two · In progress</span>
         <h3>Cozy Mornings for Night-Shift Nurses</h3>
         <p>When your "morning" starts at 4 PM. A wind-down and wake-up system for rotating shifts, blackout curtains, and coffee timing that won't wreck your sleep.</p>
         <p class="price">Kindle &amp; paperback</p>
-        <a class="btn ghost" href="#free">Join the waitlist</a>
+        <a class="btn ghost" href="mailto:add03141@gmail.com?subject=Waitlist%3A%20Cozy%20Mornings%20for%20Night-Shift%20Nurses">Join the waitlist</a>
+        <p class="soon"><strong>Still being written.</strong> Email us and we&rsquo;ll let you know when it&rsquo;s ready.</p>
       </article>
-      <article class="card">
-        <span class="tag">Workbook · In progress</span>
+      <article class="card book-card">
+        <span class="tag tag-progress">Workbook · In progress</span>
         <h3>The Cozy Morning Journal</h3>
         <p>A 90-day guided journal with one gentle prompt, one tiny win, and one line of gratitude per day — designed to live next to your mug, not in a drawer.</p>
         <p class="price">Paperback workbook</p>
-        <a class="btn ghost" href="#free">Join the waitlist</a>
+        <a class="btn ghost" href="mailto:add03141@gmail.com?subject=Waitlist%3A%20The%20Cozy%20Morning%20Journal">Join the waitlist</a>
+        <p class="soon"><strong>Still being made.</strong> Email us and we&rsquo;ll let you know when it&rsquo;s ready.</p>
       </article>
     </div>
   </div>
@@ -257,7 +320,7 @@ figcaption{color:var(--muted);font-size:.92rem;text-align:center;margin-top:10px
         <a class="read-more" href="articles/night-shift-sleep-schedule-routine.html">Read the article →</a>
       </article>
     </div>
-    <p style="text-align:center;margin-top:30px"><a class="btn ghost" href="articles/">Browse all articles</a></p>
+    <p class="center-cta"><a class="btn ghost" href="articles/">Browse all articles</a></p>
   </div>
 </section>
 
@@ -290,28 +353,28 @@ figcaption{color:var(--muted);font-size:.92rem;text-align:center;margin-top:10px
         <div class="art"><img src="assets/mockup-mug.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Cream mug mockup printed with the But First, Coffee and Quiet design"></div>
         <h3>But First, Coffee &amp; Quiet</h3>
         <p>For the woman whose morning routine is one mug and five silent minutes.</p>
-        <p style="margin-top:16px"><a class="btn ghost" href="https://addictor68.gumroad.com/l/oppyl" rel="noopener">Get the design bundle</a></p>
+        <p class="merch-cta"><a class="btn ghost" href="https://addictor68.gumroad.com/l/oppyl" rel="noopener">Get the design bundle</a></p>
       </div>
       <div class="merch-item">
         <div class="art"><img src="assets/mockup-tshirt.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Cream t-shirt mockup printed with the Cat Hair Is My Glitter design"></div>
         <h3>Cat Hair Is My Glitter</h3>
         <p>A love letter to every black sweater you own. You know the one.</p>
-        <p style="margin-top:16px"><a class="btn ghost" href="https://addictor68.gumroad.com/l/oppyl" rel="noopener">Get the design bundle</a></p>
+        <p class="merch-cta"><a class="btn ghost" href="https://addictor68.gumroad.com/l/oppyl" rel="noopener">Get the design bundle</a></p>
       </div>
       <div class="merch-item">
         <div class="art"><img src="assets/mockup-tote.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Canvas tote bag mockup printed with the One More Chapter Club design"></div>
         <h3>One More Chapter Club</h3>
         <p>Est. every night at 11:47 PM. Membership is permanent.</p>
-        <p style="margin-top:16px"><a class="btn ghost" href="https://addictor68.gumroad.com/l/oppyl" rel="noopener">Get the design bundle</a></p>
+        <p class="merch-cta"><a class="btn ghost" href="https://addictor68.gumroad.com/l/oppyl" rel="noopener">Get the design bundle</a></p>
       </div>
       <div class="merch-item">
         <div class="art"><img src="assets/merch-flatlay.webp" width="1408" height="1760" loading="lazy" decoding="async" alt="Flat lay of a cream t-shirt, tote bag, and mug with a sleeping cat and coffee illustration"></div>
         <h3>Slow Mornings, Soft Heart</h3>
         <p>Our whole philosophy, on a sweatshirt.</p>
-        <p style="margin-top:16px"><a class="btn ghost" href="https://addictor68.gumroad.com/l/oppyl" rel="noopener">Get the design bundle</a></p>
+        <p class="merch-cta"><a class="btn ghost" href="https://addictor68.gumroad.com/l/oppyl" rel="noopener">Get the design bundle</a></p>
       </div>
     </div>
-    <p style="text-align:center;margin-top:26px;color:var(--muted)" class="soon">Printed versions are coming to Amazon Merch on Demand; the digital design bundle is available now on Gumroad and Payhip.</p>
+    <p class="soon center-note">Printed versions are coming to Amazon Merch on Demand; the digital design bundle is available now on Gumroad and Payhip.</p>
   </div>
 </section>
 
@@ -321,9 +384,8 @@ figcaption{color:var(--muted);font-size:.92rem;text-align:center;margin-top:10px
       <div>
       <h2>Free: The 7-Day Cozy Morning Starter Kit</h2>
       <p>One gentle change per day for seven days — a printable checklist, three cozy drink recipes, and a five-minute reading ritual. No 5 AM alarm. No cold showers. Just a softer start, delivered to your inbox.</p>
-      <!-- TODO: replace # with the real email signup form URL (e.g. MailerLite / ConvertKit / Gumroad free product) -->
-      <a class="btn" href="#" rel="nofollow">Send me the free kit</a>
-      <p style="margin-top:14px;font-size:.9rem">Free forever. Unsubscribe anytime. We never share your email.</p>
+      <a class="btn" href="mailto:add03141@gmail.com?subject=Free%207-Day%20Cozy%20Morning%20Starter%20Kit">Email me the free kit</a>
+      <p class="freebie-note">Tap to open your email app with the request pre-filled — just press send and we&rsquo;ll reply with the kit. Free forever, and we never share your email.</p>
       </div>
       <img class="photo freebie-photo" src="assets/journaling.webp" width="1408" height="1760" loading="lazy" decoding="async" alt="A peaceful sunrise journaling moment with an open notebook and coffee">
     </div>
@@ -389,11 +451,13 @@ figcaption{color:var(--muted);font-size:.92rem;text-align:center;margin-top:10px
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">
     <p><strong>Cozy Corner Press</strong> — gentle books &amp; cozy gifts.</p>
-    <p style="margin-top:8px">© 2026 Cozy Corner Press. All rights reserved. · <a href="#legal">Affiliate disclosure</a> · <a href="#legal">Privacy</a> · <a href="#legal">Refunds</a></p>
-    <p style="margin-top:8px;font-size:.9rem">Made with coffee, a sleeping cat, and one more chapter.</p>
+    <p class="footer-gap">Questions or cat photos: <a href="mailto:add03141@gmail.com">add03141@gmail.com</a> · <a href="#articles">Read the articles</a> · <a href="#books">Books &amp; waitlists</a></p>
+    <p class="footer-gap">© 2026 Cozy Corner Press. All rights reserved. · <a href="#legal">Affiliate disclosure</a> · <a href="#legal">Privacy</a> · <a href="#legal">Refunds</a></p>
+    <p class="footer-small">Made with coffee, a sleeping cat, and one more chapter.</p>
   </div>
 </footer>
 </body>
